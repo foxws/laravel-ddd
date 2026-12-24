@@ -1,8 +1,23 @@
 # Release Notes
 
-## [Unreleased](https://github.com/foxws/laravel-ddd/compare/2.0.1...HEAD)
+## [Unreleased](https://github.com/foxws/laravel-ddd/compare/2.0.2...HEAD)
 
 Split out of [foxws/laravel-essentials](https://github.com/foxws/laravel-essentials): the `ddd:install`/`ddd:make*` commands, layer configuration, and stubs now live here.
+
+## [2.0.2](https://github.com/foxws/laravel-ddd/compare/2.0.1...2.0.2) - 2026-12-24
+
+- `ddd:install` keeps a relative layer path that starts with the project's folder name. In a project at `/app`, the layer path `app/Modules` ended up as `Modules/` in `composer.json`.
+- The Boost skill describes the order in which policies are found.
+
+<!-- Release notes generated using configuration in .github/release.yml at d49ce687d28abbf121e94f246d27a6067d8a6c5d -->
+### What's Changed
+
+#### Other Changes
+
+* Describe the policy discovery order in the skill by @francoism90 in https://github.com/foxws/laravel-ddd/pull/19
+* Keep a relative layer path that starts with the project's folder name by @francoism90 in https://github.com/foxws/laravel-ddd/pull/23
+
+**Full Changelog**: https://github.com/foxws/laravel-ddd/compare/2.0.1...2.0.2
 
 ## [2.0.1](https://github.com/foxws/laravel-ddd/compare/2.0.0...2.0.1) - 2026-11-23
 
