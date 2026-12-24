@@ -17,18 +17,19 @@ class Path
     }
 
     /**
-     * Normalize the given path to a composer.json relative path.
+     * Normalize the given path to a composer.json relative path. Only an absolute path
+     * loses the base: in a project at /app, "app/Modules" stays "app/Modules/".
      */
     public static function toRelative(string $path, ?string $base = null): string
     {
-        $path = Str::of($path)->replace('\\', '/')->trim('/');
+        $base = Str::of($base ?? base_path())->replace('\\', '/')->finish('/')->toString();
 
-        $base = Str::of($base ?? base_path())->replace('\\', '/')->trim('/')->toString();
-
-        if ($path->startsWith($base)) {
-            $path = $path->after($base)->trim('/');
-        }
-
-        return $path->finish('/')->toString();
+        return Str::of($path)
+            ->replace('\\', '/')
+            ->finish('/')
+            ->chopStart($base)
+            ->trim('/')
+            ->finish('/')
+            ->toString();
     }
 }
